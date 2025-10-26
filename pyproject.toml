@@ -1,0 +1,53 @@
+[project]
+name = "energy-data-app"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.11,<3.13"
+authors = [
+    {name = "Andrian Gasper", email = "andrian.gasper@statnett.no"}
+]
+dependencies = [
+    "python-dotenv>=1.0.1,<2.0.0",
+    "pydantic>=2.11.10,<3.0.0",
+    "pydantic-settings>=2.11.0,<3.0.0",
+    "requests>=2.32.4",
+    "types-requests>=2.32.4",
+    "duckdb>=1.1.0,<2.0.0",
+    "pyarrow>=17.0.0,<18.0.0",
+    "pandas>=2.3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "mypy",
+    "ruff",
+    "types-pyyaml",
+    "pytest>=8.4.2",
+]
+
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+# mypy
+[tool.mypy]
+explicit_package_bases = true
+mypy_path = ["."]
+ignore_missing_imports = true
+exclude = "(__pycache__|\\.venv|^dist/|^data/)"
+
+# ruff
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".venv", ".mypy_cache", "__pycache__", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false

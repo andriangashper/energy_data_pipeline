@@ -1,0 +1,35 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+      - id: check-added-large-files
+        args: [ '--maxkb=1000' ]
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-docstring-first
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (lint)
+        stages: [ pre-commit ]
+        language: system
+        entry: ruff check --fix
+        types: [python]
+
+      - id: ruff-format
+        name: ruff (format)
+        stages: [ pre-commit ]
+        language: system
+        entry: ruff format
+        types: [python]
+
+      - id: mypy
+        name: mypy (system)
+        entry: mypy .
+        language: system
+        pass_filenames: false
+        types: [python]
